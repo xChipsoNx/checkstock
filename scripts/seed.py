@@ -39,7 +39,7 @@ def main() -> None:
         db.commit()
 
         if db.execute(select(func.count()).select_from(Balance)).scalar_one() == 0:
-            locations = {l.name: l for l in db.execute(select(Location)).scalars()}
+            locations = {loc.name: loc for loc in db.execute(select(Location)).scalars()}
             products = {p.sku: p for p in db.execute(select(Product)).scalars()}
             for sku, warehouse, qty in STOCK:
                 stock.income(

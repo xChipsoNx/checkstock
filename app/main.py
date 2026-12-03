@@ -1,9 +1,9 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from app.routers import pages
 from app.routers import stock as stock_api
 from app.services import stock as stock_service
-from app.routers import pages
 
 
 class UTF8JSONResponse(JSONResponse):
@@ -36,10 +36,14 @@ async def insufficient_handler(request: Request, exc: stock_service.Insufficient
         "available_total": exc.available_total,
     }
     if exc.available_total >= exc.qty:
-        body["suggestion"] = "На этом складе не хватает, но суммарно товар есть — создайте перемещение"
+        body["suggestion"] = (
+            "На этом складе не хватает, но суммарно товар есть — создайте перемещение"
+        )
         body["can_move"] = True
     else:
-        body["suggestion"] = "Товара не хватает на всех складах — нужно поступление или меньший заказ"
+        body["suggestion"] = (
+            "Товара не хватает на всех складах — нужно поступление или меньший заказ"
+        )
         body["can_move"] = False
     return JSONResponse(status_code=409, content=body)
 

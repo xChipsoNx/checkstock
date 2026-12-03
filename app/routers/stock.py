@@ -4,9 +4,14 @@ from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.schemas import (OperationRequest, OperationResponse, ReconcileItem, ReconcileResponse, StockRow)
+from app.schemas import (
+    OperationRequest,
+    OperationResponse,
+    ReconcileItem,
+    ReconcileResponse,
+    StockRow,
+)
 from app.services import stock
-
 
 router = APIRouter(prefix="/api", tags=["stock"])
 

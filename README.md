@@ -1,5 +1,8 @@
 # CheckStock
 
+[![CI](https://github.com/xChipsoNx/checkstock/actions/workflows/ci.yml/badge.svg)](https://github.com/xChipsoNx/checkstock/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
+
 Веб-прототип учёта остатков на складах фулфилмента: где товар, сколько доступно,
 что зарезервировано под FBS и что уже отправлено.
 

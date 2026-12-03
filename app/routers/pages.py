@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -71,7 +72,7 @@ def movements_page(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse(request, "movements.html", {
         "history": history,
         "transfers": transfers,
-        "loc_names": {l.id: l.name for l in locations},
+        "loc_names": {loc.id: loc.name for loc in locations},
         "product_names": {p.id: p.sku for p in products},
         "new_key": uuid4().hex,
         **refs(db),
@@ -164,7 +165,7 @@ def action_warehouse_add(name: str = Form(...), db: Session = Depends(get_db)):
     db.add(Location(name=name, type="WAREHOUSE"))
     try:
         db.commit()
-    except Exception:
+    except SQLAlchemyError:
         db.rollback()
         return back("/warehouses", err="Склад с таким названием уже существует")
     return back("/warehouses", ok="Склад добавлен")

@@ -2,13 +2,12 @@ from types import SimpleNamespace
 
 import psycopg
 import pytest
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.models import Base, Location, Product
-
 
 TEST_URL = make_url(settings.database_url).set(database="checkstock_test")
 

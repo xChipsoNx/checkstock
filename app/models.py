@@ -1,10 +1,23 @@
 # app/models.py
 from datetime import datetime
+
 from sqlalchemy import (
-    String, Integer, BigInteger, Boolean, ForeignKey, CheckConstraint, UniqueConstraint, func,
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    UniqueConstraint,
+    desc,
+    false,
+    func,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-from sqlalchemy import DateTime, Index, desc, false, text
+
 
 class Base(DeclarativeBase):
     pass
@@ -12,7 +25,10 @@ class Base(DeclarativeBase):
 class Location(Base):
     __tablename__ = "locations"
     __table_args__ = (
-        CheckConstraint("type IN ('WAREHOUSE','TRANSIT_FF','TRANSIT_FBO','TRANSIT_FBS')", name="location_type_chk"),
+        CheckConstraint(
+            "type IN ('WAREHOUSE','TRANSIT_FF','TRANSIT_FBO','TRANSIT_FBS')",
+            name="location_type_chk",
+        ),
         UniqueConstraint("name", name="locations_name_uq"),
     )
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -65,7 +81,9 @@ class Balance(Base):
 
 class Operation(Base):
     __tablename__ = "operations"
-    __table_args__ = (UniqueConstraint("kind", "idempotency_key", name="operations_idempotency_uq"),)
+    __table_args__ = (
+        UniqueConstraint("kind", "idempotency_key", name="operations_idempotency_uq"),
+    )
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     kind: Mapped[str] = mapped_column(String(30))
     idempotency_key: Mapped[str] = mapped_column(String(100))
